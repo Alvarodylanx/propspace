@@ -1,17 +1,13 @@
 import { useState, useEffect } from 'react';
 import api from '../api/axios';
 import PropertyCard from '../components/PropertyCard';
-
 const Home = () => {
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  
-  // Filters
   const [city, setCity] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
-
   const fetchProperties = async () => {
     setLoading(true);
     try {
@@ -25,22 +21,18 @@ const Home = () => {
     }
     setLoading(false);
   };
-
   useEffect(() => {
     fetchProperties();
-  }, []); // Run exactly once on mount
-
+  }, []); 
   const handleSearch = (e) => {
     e.preventDefault();
     fetchProperties();
   };
-
   return (
     <div>
       <div style={styles.hero}>
         <h1 style={styles.heroTitle}>Find Your Dream Space</h1>
         <p style={styles.heroSubtitle}>Discover premium properties for rent or sale.</p>
-        
         <form onSubmit={handleSearch} style={styles.searchForm}>
           <input 
             type="text" 
@@ -69,9 +61,7 @@ const Home = () => {
           <button type="submit" className="btn btn-primary">Search</button>
         </form>
       </div>
-
       {error && <div className="error-msg">{error}</div>}
-
       {loading ? (
         <div className="loader"></div>
       ) : properties.length === 0 ? (
@@ -88,7 +78,6 @@ const Home = () => {
     </div>
   );
 };
-
 const styles = {
   hero: {
     textAlign: 'center',
@@ -130,5 +119,4 @@ const styles = {
     paddingBottom: '40px',
   }
 };
-
 export default Home;

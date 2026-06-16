@@ -2,20 +2,14 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const User = require('./models/User');
 const Property = require('./models/Property');
-
 const seed = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/propspace');
-    
-    // Try to find user 'alvaro' (case insensitive)
+    await mongoose.connect(process.env.MONGO_URI || 'mongodb:
     const user = await User.findOne({ username: { $regex: 'alvaro', $options: 'i' } });
-    
     if (user) {
       user.avatar = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80';
       await user.save();
       console.log(`User profile updated for: ${user.username}`);
-      
-      // Add 4 properties
       const properties = [
         {
           user: user._id,
@@ -58,7 +52,6 @@ const seed = async () => {
           imageUrls: ['https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80']
         }
       ];
-
       await Property.insertMany(properties);
       console.log('4 Properties added successfully.');
     } else {
@@ -70,5 +63,4 @@ const seed = async () => {
     process.exit();
   }
 };
-
 seed();

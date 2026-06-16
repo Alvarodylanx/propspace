@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const propertySchema = mongoose.Schema(
   {
     user: {
@@ -41,5 +40,4 @@ const propertySchema = mongoose.Schema(
     timestamps: true,
   }
 );
-
 module.exports = mongoose.model('Property', propertySchema);

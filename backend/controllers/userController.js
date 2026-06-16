@@ -1,12 +1,7 @@
 const User = require('../models/User');
-
-// @desc    Get user profile
-// @route   GET /api/users/profile
-// @access  Private
 const getUserProfile = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id);
-
     if (user) {
       res.status(200).json({
         _id: user._id,
@@ -23,20 +18,13 @@ const getUserProfile = async (req, res, next) => {
     next(error);
   }
 };
-
-// @desc    Update user profile
-// @route   PUT /api/users/profile
-// @access  Private
 const updateUserProfile = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id);
-
     if (user) {
       user.username = req.body.username || user.username;
       user.phone = req.body.phone !== undefined ? req.body.phone : user.phone;
       user.avatar = req.body.avatar !== undefined ? req.body.avatar : user.avatar;
-
-      // Handle password update if old password is provided
       if (req.body.oldPassword && req.body.newPassword) {
         const isMatch = await user.matchPassword(req.body.oldPassword);
         if (isMatch) {
@@ -46,9 +34,7 @@ const updateUserProfile = async (req, res, next) => {
           throw new Error('Invalid old password');
         }
       }
-
       const updatedUser = await user.save();
-
       res.status(200).json({
         _id: updatedUser._id,
         username: updatedUser.username,
@@ -64,7 +50,6 @@ const updateUserProfile = async (req, res, next) => {
     next(error);
   }
 };
-
 module.exports = {
   getUserProfile,
   updateUserProfile,

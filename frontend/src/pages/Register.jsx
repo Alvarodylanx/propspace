@@ -2,24 +2,20 @@ import { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import api from '../api/axios';
-
 const Register = () => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!username || !email || !password) {
       setError('Please fill in all fields');
       return;
     }
-    
     setLoading(true);
     try {
       const { data } = await api.post('/auth/register', { username, email, password });
@@ -30,15 +26,12 @@ const Register = () => {
     }
     setLoading(false);
   };
-
   return (
     <div style={styles.container}>
       <div className="card" style={styles.card}>
         <h2 style={styles.title}>Create an Account</h2>
         <p style={styles.subtitle}>Join PropSpace to list and manage properties.</p>
-
         {error && <div className="error-msg">{error}</div>}
-
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label>Username</label>
@@ -71,7 +64,6 @@ const Register = () => {
             {loading ? 'Creating Account...' : 'Sign Up'}
           </button>
         </form>
-        
         <p style={styles.footer}>
           Already have an account? <Link to="/login" style={{ color: 'var(--accent-primary)' }}>Log in</Link>
         </p>
@@ -79,7 +71,6 @@ const Register = () => {
     </div>
   );
 };
-
 const styles = {
   container: {
     display: 'flex',
@@ -108,5 +99,4 @@ const styles = {
     color: 'var(--text-muted)',
   }
 };
-
 export default Register;

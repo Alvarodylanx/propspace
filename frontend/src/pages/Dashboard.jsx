@@ -2,13 +2,11 @@ import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import api from '../api/axios';
 import PropertyCard from '../components/PropertyCard';
-
 const Dashboard = () => {
   const { user } = useContext(AuthContext);
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
   const fetchMyProperties = async () => {
     setLoading(true);
     try {
@@ -19,11 +17,9 @@ const Dashboard = () => {
     }
     setLoading(false);
   };
-
   useEffect(() => {
     fetchMyProperties();
   }, []);
-
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this property?')) {
       try {
@@ -34,16 +30,13 @@ const Dashboard = () => {
       }
     }
   };
-
   return (
     <div>
       <div style={styles.header}>
         <h2>Welcome, <span style={{ color: 'var(--accent-primary)' }}>{user?.username}</span></h2>
         <p style={{ color: 'var(--text-muted)' }}>Manage your property listings here.</p>
       </div>
-
       {error && <div className="error-msg">{error}</div>}
-
       {loading ? (
         <div className="loader"></div>
       ) : properties.length === 0 ? (
@@ -67,7 +60,6 @@ const Dashboard = () => {
     </div>
   );
 };
-
 const styles = {
   header: {
     marginBottom: '2rem',
@@ -81,5 +73,4 @@ const styles = {
     paddingBottom: '40px',
   }
 };
-
 export default Dashboard;

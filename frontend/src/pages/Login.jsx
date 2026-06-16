@@ -2,23 +2,19 @@ import { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import api from '../api/axios';
-
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !password) {
       setError('Please fill in all fields');
       return;
     }
-    
     setLoading(true);
     try {
       const { data } = await api.post('/auth/login', { email, password });
@@ -29,15 +25,12 @@ const Login = () => {
     }
     setLoading(false);
   };
-
   return (
     <div style={styles.container}>
       <div className="card" style={styles.card}>
         <h2 style={styles.title}>Welcome Back</h2>
         <p style={styles.subtitle}>Log in to access your dashboard</p>
-
         {error && <div className="error-msg">{error}</div>}
-
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label>Email</label>
@@ -61,7 +54,6 @@ const Login = () => {
             {loading ? 'Logging in...' : 'Log In'}
           </button>
         </form>
-        
         <p style={styles.footer}>
           Don't have an account? <Link to="/register" style={{ color: 'var(--accent-primary)' }}>Sign up</Link>
         </p>
@@ -69,7 +61,6 @@ const Login = () => {
     </div>
   );
 };
-
 const styles = {
   container: {
     display: 'flex',
@@ -98,5 +89,4 @@ const styles = {
     color: 'var(--text-muted)',
   }
 };
-
 export default Login;

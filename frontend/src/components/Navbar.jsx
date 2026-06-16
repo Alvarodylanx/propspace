@@ -1,16 +1,13 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
-
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
-
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
-
   return (
     <nav style={styles.navbar}>
       <div className="container flex justify-between items-center">
@@ -36,7 +33,6 @@ const Navbar = () => {
     </nav>
   );
 };
-
 const styles = {
   navbar: {
     backgroundColor: 'var(--bg-card)',
@@ -62,5 +58,4 @@ const styles = {
     transition: 'var(--transition)',
   }
 };
-
 export default Navbar;

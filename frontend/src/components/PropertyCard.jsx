@@ -1,10 +1,8 @@
 import React from 'react';
-
 const PropertyCard = ({ property, isAuthor, onDelete }) => {
   const imageUrl = property.imageUrls && property.imageUrls.length > 0 
     ? property.imageUrls[0] 
-    : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=80'; // fallback
-
+    : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=80'; 
   return (
     <div className="card" style={styles.card}>
       <img src={imageUrl} alt={property.title} style={styles.image} />
@@ -16,7 +14,6 @@ const PropertyCard = ({ property, isAuthor, onDelete }) => {
         <p style={styles.location}>{property.city}, {property.country}</p>
         <p style={styles.type}>{property.propertyType}</p>
         <p style={styles.desc}>{property.description.substring(0, 80)}...</p>
-        
         {isAuthor && (
           <div style={styles.actions}>
             <button onClick={() => window.location.href = `/edit-listing/${property._id}`} className="btn btn-primary" style={{ width: '48%', padding: '8px' }}>
@@ -31,7 +28,6 @@ const PropertyCard = ({ property, isAuthor, onDelete }) => {
     </div>
   );
 };
-
 const styles = {
   card: {
     display: 'flex',
@@ -93,5 +89,4 @@ const styles = {
     gap: '4%',
   }
 };
-
 export default PropertyCard;

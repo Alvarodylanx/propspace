@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
-
 const EditListing = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -18,7 +16,6 @@ const EditListing = () => {
     propertyType: 'Apartment',
     imageUrls: ''
   });
-
   useEffect(() => {
     const fetchProperty = async () => {
       try {
@@ -40,19 +37,15 @@ const EditListing = () => {
     };
     fetchProperty();
   }, [id]);
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (!formData.title || !formData.description || !formData.price || !formData.city || !formData.country || !formData.imageUrls) {
       setError('Please fill in all required fields');
       return;
     }
-
     setSaving(true);
     try {
       const payload = {
@@ -60,7 +53,6 @@ const EditListing = () => {
         price: Number(formData.price),
         imageUrls: formData.imageUrls.split(',').map(url => url.trim()).filter(url => url)
       };
-      
       await api.put(`/properties/${id}`, payload);
       navigate('/dashboard');
     } catch (err) {
@@ -68,22 +60,17 @@ const EditListing = () => {
     }
     setSaving(false);
   };
-
   if (loading) return <div className="loader"></div>;
-
   return (
     <div style={styles.container}>
       <div className="card" style={styles.card}>
         <h2 style={{ marginBottom: '1.5rem', color: 'var(--accent-primary)' }}>Edit Property Listing</h2>
-        
         {error && <div className="error-msg">{error}</div>}
-
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label>Title</label>
             <input name="title" type="text" className="input-field" value={formData.title} onChange={handleChange} placeholder="e.g. Modern Apartment in Downtown" />
           </div>
-          
           <div style={styles.row}>
             <div className="input-group" style={{ flex: 1 }}>
               <label>Property Type</label>
@@ -98,7 +85,6 @@ const EditListing = () => {
               <input name="price" type="number" className="input-field" value={formData.price} onChange={handleChange} placeholder="e.g. 1500000" />
             </div>
           </div>
-
           <div style={styles.row}>
             <div className="input-group" style={{ flex: 1 }}>
               <label>City</label>
@@ -109,12 +95,10 @@ const EditListing = () => {
               <input name="country" type="text" className="input-field" value={formData.country} onChange={handleChange} placeholder="e.g. Cameroon" />
             </div>
           </div>
-
           <div className="input-group">
             <label>Image URLs (comma separated)</label>
             <input name="imageUrls" type="text" className="input-field" value={formData.imageUrls} onChange={handleChange} placeholder="https://image1.jpg, https://image2.jpg" />
           </div>
-
           <div className="input-group">
             <label>Description</label>
             <textarea 
@@ -126,11 +110,9 @@ const EditListing = () => {
               placeholder="Describe the property..."
             ></textarea>
           </div>
-
           <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} disabled={saving}>
             {saving ? 'Saving...' : 'Update Listing'}
           </button>
-          
           <button type="button" onClick={() => navigate('/dashboard')} className="btn btn-outline" style={{ width: '100%', marginTop: '0.5rem' }}>
             Cancel
           </button>
@@ -139,7 +121,6 @@ const EditListing = () => {
     </div>
   );
 };
-
 const styles = {
   container: {
     display: 'flex',
@@ -156,5 +137,4 @@ const styles = {
     gap: '20px',
   }
 };
-
 export default EditListing;
